@@ -1,4 +1,4 @@
-name: Package Game Assemblies
+﻿name: Package Game Assemblies
 
 on:
   workflow_dispatch:
@@ -56,7 +56,7 @@ jobs:
         mkdir -p build
         
         # Create the props file for package consumers
-        cat > "build/{{AUTHOR}}.{{GAME_NAME_SAFE}}.GameAssemblies.props" << 'EOF'
+        cat > "build/MrPurple6411.UltimateZombieDefense.GameAssemblies.props" << 'EOF'
         <Project>
           <ItemGroup>
             <Reference Include="Assembly-CSharp" HintPath="$(MSBuildThisFileDirectory)..\lib\net48\Assembly-CSharp.dll" Private="false" />

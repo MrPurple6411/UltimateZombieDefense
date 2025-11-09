@@ -1,4 +1,4 @@
-# GitHub Copilot Instructions for BepInX Modding Repository
+﻿# GitHub Copilot Instructions for BepInX Modding Repository
 
 ## Code Quality Guidelines
 

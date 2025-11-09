@@ -1,12 +1,12 @@
-# {{GAME_DISPLAY_NAME}} - Game Assemblies
+﻿# Ultimate Zombie Defense - Game Assemblies
 
-This package contains **publicized and stripped** game assemblies for **{{GAME_DISPLAY_NAME}}** mod development using **BepInEx**.
+This package contains **publicized and stripped** game assemblies for **Ultimate Zombie Defense** mod development using **BepInEx**.
 
 ## ⚠️ Important Notes
 
 - These assemblies are **stripped and publicized** for modding purposes only
 - They are **NOT** the original game files
-- Use only for BepInEx mod development with {{GAME_DISPLAY_NAME}}
+- Use only for BepInEx mod development with Ultimate Zombie Defense
 - **Requires owning the original game**
 
 ## 📦 Installation
@@ -16,13 +16,13 @@ This package contains **publicized and stripped** game assemblies for **{{GAME_D
 Add to your `.csproj` file:
 
 ```xml
-<PackageReference Include="{{AUTHOR}}.{{GAME_NAME_SAFE}}.GameAssemblies" Version="1.0.0" PrivateAssets="all" />
+<PackageReference Include="MrPurple6411.UltimateZombieDefense.GameAssemblies" Version="1.0.0" PrivateAssets="all" />
 ```
 
 ### Via .NET CLI
 
 ```bash
-dotnet add package {{AUTHOR}}.{{GAME_NAME_SAFE}}.GameAssemblies
+dotnet add package MrPurple6411.UltimateZombieDefense.GameAssemblies
 ```
 
 ## 🛠️ Usage
@@ -50,10 +50,10 @@ All internal types are **publicized** for Harmony patching and modding access. T
 
 ## 📄 Legal
 
-These assemblies are processed derivatives for modding purposes. You must own the original {{GAME_DISPLAY_NAME}} game to use this package.
+These assemblies are processed derivatives for modding purposes. You must own the original Ultimate Zombie Defense game to use this package.
 
 ## 🔗 Links
 
-- [Source Repository](https://github.com/{{GITHUB_USERNAME}}/{{REPO_NAME}})
-- [{{GAME_DISPLAY_NAME}} on Steam](https://store.steampowered.com)
+- [Source Repository](https://github.com/MrPurple6411/UltimateZombieDefense)
+- [Ultimate Zombie Defense on Steam](https://store.steampowered.com)
 - [BepInEx Framework](https://github.com/BepInEx/BepInEx)

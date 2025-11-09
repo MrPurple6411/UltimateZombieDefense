@@ -1,191 +1,287 @@
-# BepInEx Game Modding Template
+﻿# Modernized Ultimate Zombie Defense Modding Workspace
 
-A comprehensive, production-ready template for creating professional BepInEx modding workspaces for Unity games. Features automated setup, intelligent game detection, cross-platform support, and modern development workflows.
+A professional BepInEx modding workspace for Ultimate Zombie Defense with automated build system, hybrid git tag versioning, and GitHub Actions CI/CD.
 
 ## 🚀 Quick Start
 
-1. **Clone this template**:
+### Prerequisites
+- .NET 8.0 SDK (can build .NET Framework 4.8 projects)
+- Ultimate Zombie Defense (Steam)
+- BepInEx 5.4.21+ installed in game directory
+
+> **Note**: While mods target .NET Framework 4.8 (required by Unity/BepInX), we use the modern .NET 8 SDK for building. This gives us access to modern tooling, MSBuild features, and C# language features while still producing .NET Framework 4.8 compatible assemblies.
+
+### Quick Start for Contributors
+
+1. **Clone the repository**:
    ```bash
-   git clone https://github.com/MrPurple6411/BepinexGameTemplate.git MyGameMods
-   cd MyGameMods
+   git clone https://github.com/MrPurple6411/UltimateZombieDefense.git
+   cd UltimateZombieDefense
    ```
 
-2. **Run the setup script**:
-   ```powershell
-   .\setup.ps1
+2. **Build a mod**:
+   ```bash
+   dotnet build src/ExampleMod/ExampleMod.csproj -c Debug
    ```
 
-3. **Follow the prompts** to configure for your specific game
+3. **Test in game** - The mod DLL is auto-copied to your BepInEx plugins folder!
 
-4. **Start modding!**
+### Setup for Maintainers Only
+
+> **Note**: This step is only required for repository maintainers who need to update the game assemblies NuGet package when the game updates. Contributors can skip this.
+
+**Process game assemblies** (when game updates):
 ```powershell
-.\setup.ps1
+.\scripts\Process-Assemblies.ps1 1.4.4
+# OR with auto-publish (commits, tags, and triggers CI/CD):
+.\scripts\Process-Assemblies.ps1 1.4.4 -AutoPublish
 ```
 
-## ✨ What You Get
-
-### **Professional Development Environment**
-- **Modern MSBuild architecture** with .NET 8 SDK targeting .NET Framework 4.8
-- **Automated build system** with debug/release configurations
-- **Assembly publicization** with BepInEx.AssemblyPublicizer.Cli
-- **Smart game detection** and compatibility validation
-- **Cross-platform support** (Windows, Linux, macOS)
-
-### **GitHub Actions CI/CD**
-- **Automated building** on every commit
-- **Hybrid versioning system** - global releases (v1.2.3) and individual mod releases (ModName-v1.2.3)
-- **Intelligent change detection** - only builds modified mods
-- **Automatic packaging** - creates proper BepInEx folder structure for distribution
-- **NuGet package publishing** for game assemblies
-
-### **Developer Experience**
-- **One-command setup** - fully automated template configuration
-- **BepInEx auto-installation** with architecture detection
-- **Log-based debugging workflow** optimized for Unity game modding
-- **Hot-reload development** - automatic copying to game plugins folder
-- **Git integration** with SSH/HTTPS support
-
-## 🎯 Supported Games
-
-This template works with any Unity game that supports BepInEx modding. Examples include:
-
-- **Strategy Games**: City of Gangsters, Manor Lords
-- **Simulation Games**: Cities: Skylines, Planet Coaster  
-- **Survival Games**: Valheim, The Forest
-- **Indie Games**: Cuphead, Ori and the Blind Forest
-- **Many more Unity-based games**
-
-### Requirements
-- Game must use **Mono runtime** (not IL2CPP) - the setup script validates this
-- BepInEx 5.4+ compatible
-- Windows, Linux, or macOS
-
-## 📋 Setup Process
-
-The interactive setup script (`setup.ps1`) will:
-
-### 1. **Game Detection & Validation**
-- 📁 **Folder browser** to select your game's Data folder
-- 🔍 **Auto-detects** game name, architecture (x86/x64), and platform
-- ✅ **Validates compatibility** - ensures Mono runtime (rejects IL2CPP)
-- 🎯 **Assembly detection** - finds main game assembly with fallback options
-
-### 2. **BepInEx Installation** (Optional)
-- 🌐 **Downloads** correct BepInEx version for your platform/architecture
-- 📦 **Auto-extracts** to game directory
-- ⚠️ **Smart fallbacks** if architecture detection fails
-- 🔗 **Manual options** if download fails
-
-### 3. **Template Configuration**
-- 👤 **Author information** - your name and GitHub username
-- 🎮 **Game details** - names, technical info, repository settings
-- 🛠️ **Smart defaults** based on detected game information
-- ✅ **Confirmation** before processing
-
-### 4. **File Processing**
-- 🔄 **Variable substitution** across all template files
-- 📁 **File renaming** (solution files, etc.)
-- 🧹 **Cleanup** - removes template artifacts
-
-### 5. **Git Setup** (Optional)
-- 🔧 **Repository initialization**
-- 🌐 **Remote configuration** (HTTPS or SSH)
-- 📝 **Initial commit**
-- 📋 **Next steps guidance**
-
-## 🏗️ Template Variables
-
-The setup script configures these variables:
-
-| Variable | Example | Description |
-|----------|---------|-------------|
-| `{{AUTHOR}}` | `MrPurple6411` | Your name/username |
-| `{{GITHUB_USERNAME}}` | `MrPurple6411` | GitHub account name |
-| `{{REPO_NAME}}` | `ValheimMods` | Repository name |
-| `{{GAME_NAME}}` | `Valheim` | Compact game name (no spaces) |
-| `{{GAME_DISPLAY_NAME}}` | `Valheim` | Full display name |
-| `{{GAME_DATA_FOLDER}}` | `valheim_Data` | Game's data folder name |
-| `{{BEPINX_VERSION}}` | `5.4.21` | Minimum BepInEx version |
-| `{{EXAMPLE_MOD_NAME}}` | `ExampleMod` | Starter mod project name |
-| `{{GAME_PUBLISHER}}` | `Iron Gate Studio` | Game developer/publisher |
-
-## 💼 Generated Workspace Structure
-
-After setup, you'll have a complete modding workspace:
+## Project Structure
 
 ```
-MyGameMods/
-├── .github/workflows/          # GitHub Actions CI/CD
-├── src/                       # Your mod projects
-│   └── ExampleMod/           # Starter mod template
-├── lib/net48/                # Game assemblies (after processing)
-├── scripts/                  # Assembly processing scripts
-├── Directory.Build.props     # Global MSBuild properties
-├── Directory.Build.targets   # Global MSBuild targets
-├── MyGameMods.sln           # Solution file
-└── README.md                # Project-specific documentation
+├── .github/workflows/          # GitHub Actions workflows
+├── build/                      # MSBuild configuration
+│   ├── Common.props           # Common project properties
+│   └── BepInEx.targets        # BepInEx-specific build targets
+├── src/                       # Your mod projects go here
+├── Docs/                      # Documentation
+├── UltimateZombieDefenseDecompiled/   # Decompiled game source (reference)
+├── Directory.Build.props      # Global MSBuild properties
+└── Directory.Build.targets    # Global MSBuild targets
 ```
 
-## 🛠️ Development Workflow
+## Creating a Mod
 
-### **Building Mods**
+### 1. Project Template
+
+Create a new mod project in the `src/` directory:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  
+  <PropertyGroup>
+    <AssemblyTitle>My Awesome Mod</AssemblyTitle>
+    <AssemblyDescription>Makes the game more awesome</AssemblyDescription>
+    
+    <!-- BepInEx Plugin Metadata (auto-generates MyPluginInfo) -->
+    <PluginGuid>author.gamename.myawesomemod</PluginGuid>
+    <PluginName>My Awesome Mod</PluginName>
+    <PluginVersion>1.0.0</PluginVersion>
+  </PropertyGroup>
+  
+</Project>
+```
+
+> **Note**: The `BepInEx.PluginInfoProps` package automatically generates the `MyPluginInfo` class from these properties, so you don't need to manually define the plugin metadata.
+
+### 2. Basic Plugin Code
+
+```csharp
+using BepInEx;
+using HarmonyLib;
+
+namespace MyAwesomeMod
+{
+    [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
+    public class Plugin : BaseUnityPlugin
+    {
+        public static ManualLogSource Logger { get; private set; }
+
+        private void Awake()
+        {
+            Logger = base.Logger;
+            
+            var harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
+            harmony.PatchAll();
+            
+            Logger.LogInfo($"{MyPluginInfo.PLUGIN_NAME} v{MyPluginInfo.PLUGIN_VERSION} loaded!");
+        }
+    }
+}
+```
+
+> **Note**: `MyPluginInfo` is automatically generated by `BepInEx.PluginInfoProps` from your project properties.
+
+## Build Configurations
+
+### Local Development
+
+For local development with automatic copying to BepInEx plugins folder:
+
 ```bash
-# Debug build (auto-copies to game plugins folder)
-dotnet build src/MyMod/MyMod.csproj -c Debug
-
-# Release build (creates distribution package)  
-dotnet build src/MyMod/MyMod.csproj -c Release
+dotnet build -c Debug
 ```
 
-### **Creating New Mods**
-1. Copy the `src/ExampleMod` folder
-2. Rename to your mod name
-3. Update the project file with mod metadata
-4. Start coding!
+This will:
+- Build your mod
+- Copy DLL and PDB files to `BepInEx/plugins/`
+- Ready for testing in-game
 
-### **Assembly Processing** (Maintainers Only)
-When the game updates:
+### Release Build
+
+For distribution:
+
+```bash
+dotnet build -c Release
+```
+
+This will:
+- Build optimized release version
+- Create a distributable ZIP package
+- Generate NuGet package (if configured)
+
+## MSBuild Features
+
+### Automatic Game Detection
+
+The build system automatically detects your Ultimate Zombie Defense installation:
+
+1. `C:\Program Files (x86)\Steam\steamapps\common\Ultimate Zombie Defense`
+2. `C:\Program Files\Steam\steamapps\common\Ultimate Zombie Defense`  
+3. `GameDir` environment variable
+4. `GameDir` MSBuild property
+
+### Custom MSBuild Targets
+
+- **`ZipPlugins`** - Create distributable mod package
+
+```bash
+dotnet build -t:ZipPlugins     # Create mod package
+```
+
+## GitHub Actions
+
+### Automated Builds
+
+Every push triggers:
+- Multi-configuration builds (Debug/Release)
+- Automated testing
+- Artifact generation
+- NuGet package creation
+
+### Assembly Publicization
+
+The processing script uses **BepInEx.AssemblyPublicizer.Cli** to:
+- **Publicize internal APIs** - Makes internal types/members accessible for Harmony patching
+- **Strip assemblies** - Removes unnecessary code while keeping runtime safety  
+- **Prevent duplicates** - Smart checking against existing tags and hashes
+- **Auto-publish** - Optional automated git workflow
+
+Only the core game assemblies are processed:
+- `Assembly-CSharp.dll` - Main game logic
+- `Assembly-CSharp-firstpass.dll` - First-pass scripts
+
+### Release Automation
+
+On GitHub releases:
+- Build all mods
+- Create distribution packages
+- Publish to NuGet
+- Attach assets to release
+
+## NuGet Packages
+
+### Game Assemblies Package
+
+Publicized game assemblies are packaged as:
+```
+MrPurple6411.UltimateZombieDefense.GameAssemblies
+```
+
+This enables:
+- CI/CD builds without game files
+- Version-controlled dependencies
+- Easy sharing between developers
+
+### Using in Your Mods
+
+The build system automatically references the NuGet package in CI environments and falls back to local assemblies for development:
+
+```xml
+<!-- Automatically handled by the build system -->
+<PackageReference Include="MrPurple6411.UltimateZombieDefense.GameAssemblies" Version="1.0.0" PrivateAssets="all" Condition="'$(UseLocalGameAssemblies)' != 'true'" />
+```
+
+## Processing Game Assemblies (Maintainers Only)
+
+> **For Repository Maintainers**: When the game updates, you'll need to process new assemblies and publish an updated NuGet package. Contributors don't need to do this step.
+
+When the game updates, process assemblies locally with duplicate prevention:
+
 ```powershell
-.\scripts\Process-Assemblies.ps1 1.2.3 -AutoPublish
+# Process new game version - automatically detects changes
+.\scripts\Process-Assemblies.ps1 1.4.4
+
+# Auto-publish if assemblies changed (commits, tags, triggers CI/CD)
+.\scripts\Process-Assemblies.ps1 1.4.4 -AutoPublish
+
+# Force reprocess even if no changes detected
+.\scripts\Process-Assemblies.ps1 1.4.4 -Force
 ```
 
-### **GitHub Releases**
-- **Individual mod**: Tag as `ModName-v1.0.0`
-- **Multi-mod release**: Tag as `v1.0.0`
+### Smart Duplicate Prevention
 
-## 🔧 Advanced Features
+The script prevents unnecessary work by:
+- **Checking GitHub tags** - Skips if `assemblies-v1.4.4` already published
+- **Hash tracking** - Compares processed assemblies against previous runs
+- **Auto-publish** - Only commits/tags if assemblies actually changed
 
-### **MSBuild Targets**
-- **`ZipPlugins`** - Create mod distribution packages
+### Output
 
-### **Version Management**
-- **Plugin versions** auto-updated from git tags
-- **Duplicate release prevention** with validation
-- **Semantic versioning** enforcement
+Processed assemblies go to:
+- `lib/net48/` - Publicized and stripped game assemblies
+- `assembly-hashes.json` - Hash tracking for duplicate prevention
 
-### **Assembly Publicization**
-- **Smart processing** of game assemblies
-- **Hash-based change detection**
-- **NuGet package distribution**
+Unity dependencies are **not included** - use official Unity NuGet packages instead.
 
-## 📖 Documentation
+## Configuration
 
-- **Generated README** - Project-specific documentation after setup
-- **Mod Template Guide** - [`Docs/ModTemplate.md`](Docs/ModTemplate.md)
-- **Setup Script Help** - `.\setup.ps1 -Help`
+### Environment Variables
 
-## 🤝 Contributing to This Template
+- `GAME_DIR` - Override game installation path
+- `USE_LOCAL_ASSEMBLIES` - Force use of local game files instead of NuGet
 
-1. Fork this repository
-2. Make your improvements
-3. Test with different games
+### MSBuild Properties
+
+- `GameDir` - Game installation directory
+- `UseLocalGameAssemblies` - Use local game files (true/false)
+- `PublicizeGameAssemblies` - Enable assembly publicization
+
+## Debugging
+
+### Visual Studio Setup
+
+1. Set your mod project as startup project
+2. Build in Debug mode (auto-copies to BepInEx/plugins/)
+3. Launch the game manually through Steam or game executable
+4. Attach debugger to running process if needed (advanced)
+
+### VS Code Setup
+
+For BepInEx mod development, direct debugging through VS Code is not supported. Use log-based debugging instead:
+
+```csharp
+Logger.LogInfo($"Debug info: {myVariable}");
+Logger.LogWarning("Warning message");
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create your mod in `src/YourModName/`
+3. Follow the coding standards
 4. Submit a pull request
 
-## 🙏 Acknowledgments
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
 
 - **BepInEx Team** - For the excellent modding framework
 - **Harmony** - For runtime patching capabilities
 
 ---
 
-**Ready to start modding?** Clone this template and run `.\setup.ps1`!
+For detailed game analysis and modding insights, see [Game Analysis](Docs/GameAnalysis.md).

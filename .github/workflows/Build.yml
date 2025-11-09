@@ -1,4 +1,4 @@
-name: Build and Release Mods
+﻿name: Build and Release Mods
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
 
 env:
   DOTNET_VERSION: '8.0.x'
-  SOLUTION_FILE: '{{REPO_NAME}}.sln'
+  SOLUTION_FILE: 'UltimateZombieDefense.sln'
 
 jobs:
   # Detect which mods to build based on changes and tag type
@@ -299,9 +299,9 @@ jobs:
       uses: softprops/action-gh-release@v1
       with:
         tag_name: ${{ github.ref_name }}
-        name: "{{GAME_DISPLAY_NAME}} Mods v${{ needs.detect-changes.outputs.version }}"
+        name: "Ultimate Zombie Defense Mods v${{ needs.detect-changes.outputs.version }}"
         body: |
-          ## {{GAME_DISPLAY_NAME}} Mods v${{ needs.detect-changes.outputs.version }}
+          ## Ultimate Zombie Defense Mods v${{ needs.detect-changes.outputs.version }}
           
           Multi-mod release containing updates for:
           ${{ needs.detect-changes.outputs.changed-mods }}

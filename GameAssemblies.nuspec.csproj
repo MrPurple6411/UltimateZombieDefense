@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
-    <PackageId>{{AUTHOR}}.{{GAME_NAME_SAFE}}.GameAssemblies</PackageId>
+    <PackageId>MrPurple6411.UltimateZombieDefense.GameAssemblies</PackageId>
     <PackageVersion>1.0.0</PackageVersion>
-    <Title>{{GAME_DISPLAY_NAME}} Game Assemblies</Title>
-    <Description>Publicized and stripped game assemblies for {{GAME_DISPLAY_NAME}} mod development</Description>
-    <PackageProjectUrl>https://github.com/{{GITHUB_USERNAME}}/{{REPO_NAME}}</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/{{GITHUB_USERNAME}}/{{REPO_NAME}}</RepositoryUrl>
-    <PackageTags>{{GAME_NAME_SAFE}};bepinex;modding;assemblies</PackageTags>
+    <Title>Ultimate Zombie Defense Game Assemblies</Title>
+    <Description>Publicized and stripped game assemblies for Ultimate Zombie Defense mod development</Description>
+    <PackageProjectUrl>https://github.com/MrPurple6411/UltimateZombieDefense</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/MrPurple6411/UltimateZombieDefense</RepositoryUrl>
+    <PackageTags>UltimateZombieDefense;bepinex;modding;assemblies</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>GameAssemblies.README.md</PackageReadmeFile>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>

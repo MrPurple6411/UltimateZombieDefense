@@ -1,10 +1,10 @@
-<Project>
+﻿<Project>
   <!-- Directory.Build.props -->
   <!-- This file is automatically imported by all projects in this directory tree -->
   
   <!-- Game Information -->
   <PropertyGroup>
-    <GameName>{{GAME_DISPLAY_NAME}}</GameName>
+    <GameName>Ultimate Zombie Defense</GameName>
     <GameAssembly>Assembly-CSharp</GameAssembly>
   </PropertyGroup>
   
@@ -26,7 +26,7 @@
     <DisableImplicitNuGetFallbackFolder>true</DisableImplicitNuGetFallbackFolder>
     
     <!-- BepInX Configuration -->
-    <BepInExVersion>{{BEPINX_VERSION}}</BepInExVersion>
+    <BepInExVersion>5.4.21</BepInExVersion>
     
     <!-- Output Configuration -->
     <OutputType>Library</OutputType>
@@ -39,25 +39,25 @@
   <PropertyGroup>
     <AssemblyTitle>$(MSBuildProjectName)</AssemblyTitle>
     <AssemblyDescription>BepInX mod for $(GameName)</AssemblyDescription>
-    <AssemblyCompany>{{AUTHOR}}</AssemblyCompany>
+    <AssemblyCompany>MrPurple6411</AssemblyCompany>
     <AssemblyProduct>$(GameName) Mod</AssemblyProduct>
-    <AssemblyCopyright>Copyright © {{AUTHOR}} 2025</AssemblyCopyright>
+    <AssemblyCopyright>Copyright © MrPurple6411 2025</AssemblyCopyright>
   </PropertyGroup>
   
   <!-- Game Assembly Paths -->
   <PropertyGroup>
-    <GameDir Condition="'$(GameDir)' == '' AND Exists('C:\Program Files (x86)\Steam\steamapps\common\{{GAME_DISPLAY_NAME}}')">C:\Program Files (x86)\Steam\steamapps\common\{{GAME_DISPLAY_NAME}}</GameDir>
-    <GameDir Condition="'$(GameDir)' == '' AND Exists('C:\Program Files\Steam\steamapps\common\{{GAME_DISPLAY_NAME}}')">C:\Program Files\Steam\steamapps\common\{{GAME_DISPLAY_NAME}}</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' AND Exists('C:\Program Files (x86)\Steam\steamapps\common\Ultimate Zombie Defense')">C:\Program Files (x86)\Steam\steamapps\common\Ultimate Zombie Defense</GameDir>
+    <GameDir Condition="'$(GameDir)' == '' AND Exists('C:\Program Files\Steam\steamapps\common\Ultimate Zombie Defense')">C:\Program Files\Steam\steamapps\common\Ultimate Zombie Defense</GameDir>
     <GameDir Condition="'$(GameDir)' == '' AND Exists('$(MSBuildThisFileDirectory)..\GameDir')">$(MSBuildThisFileDirectory)..\GameDir</GameDir>
     
-    <ManagedDir>$(GameDir)\{{GAME_DATA_FOLDER}}\Managed</ManagedDir>
+    <ManagedDir>$(GameDir)\UltimateZombieDefense_64_Data\Managed</ManagedDir>
     <BepInExDir>$(GameDir)\BepInX</BepInExDir>
     <PluginsDir>$(BepInExDir)\plugins</PluginsDir>
   </PropertyGroup>
   
   <!-- BepInX Plugin Configuration -->
   <PropertyGroup>
-    <PluginGuid Condition="'$(PluginGuid)' == ''">{{AUTHOR}}.{{GAME_NAME_SAFE}}.$(MSBuildProjectName)</PluginGuid>
+    <PluginGuid Condition="'$(PluginGuid)' == ''">MrPurple6411.UltimateZombieDefense.$(MSBuildProjectName)</PluginGuid>
     <PluginName Condition="'$(PluginName)' == ''">$(MSBuildProjectName)</PluginName>
     <PluginVersion Condition="'$(PluginVersion)' == ''">1.0.0</PluginVersion>
   </PropertyGroup>
@@ -95,9 +95,9 @@
   <ItemGroup>
     <PackageReference Include="BepInEx.Core" Version="5.4.21" IncludeAssets="compile" PrivateAssets="all" />
     <PackageReference Include="BepInEx.PluginInfoProps" Version="2.1.0" PrivateAssets="all" />
-    <PackageReference Include="UnityEngine.Modules" Version="{{UNITY_VERSION}}" IncludeAssets="compile" PrivateAssets="all" />
-    <PackageReference Include="{{AUTHOR}}.{{GAME_NAME_SAFE}}.GameAssemblies" Version="*" IncludeAssets="compile" PrivateAssets="all" 
-                      Condition="'$(MSBuildProjectName)' != 'GameAssemblies.nuspec' AND '$(PackageId)' != '{{AUTHOR}}.{{GAME_NAME_SAFE}}.GameAssemblies'" />
+    <PackageReference Include="UnityEngine.Modules" Version="2020.2.1" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="MrPurple6411.UltimateZombieDefense.GameAssemblies" Version="*" IncludeAssets="compile" PrivateAssets="all" 
+                      Condition="'$(MSBuildProjectName)' != 'GameAssemblies.nuspec' AND '$(PackageId)' != 'MrPurple6411.UltimateZombieDefense.GameAssemblies'" />
   </ItemGroup>
   
   <ItemGroup Condition="'$(Configuration)' == 'Debug'">
